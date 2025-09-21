@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        .abc{
+            color: olive;
+            background-color: lightseagreen;
+            border: 2px solid red;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .xyz{
+            color: greenyellow;
+            background-color: lightcoral;
+            border: 2px solid blueviolet;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="d1"></div>
+    <script type="text/babel">
+        var n=0;
+        setInterval(() =>{
+            n++;
+            let x = <h1 class={n%2==0?'abc':'xyz'}>Hello, world!</h1>
+            ReactDOM.render(x, document.getElementById("d1"));
+        },1000)
+
+    </script>
+</body>
+</html>

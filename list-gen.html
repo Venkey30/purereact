@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <ul>
+        <li>Samantha</li>
+        <li>Deepika</li>
+    </ul>
+    <div id="jsdiv"></div>
+    <div id="reactdiv"></div>
+    <div id="jsxdiv"></div>
+    <script type="text/babel">
+        /* var x = document.createElement("h1")
+        x.innerText = "Hello World"
+        document.body.appendChild(x) */
+
+        /* for (var i = 0; i <= 800; i++) {
+            var x = document.createElement("h1")
+            x.innerText = "Hello World"
+            x.style.color = "blue";
+            //document.body.appendChild(x)
+            document.getElementById("jsdiv").appendChild(x);
+        } */
+
+        /*  var x = document.createElement("h1")
+            x.innerText = "Hello World"
+            x.style.color = "blue";
+            document.getElementById("jsdiv").appendChild(x);
+
+            //console.log(React);
+
+            var y = React.createElement("h1", {style:{color:"green"}}, "Hello World");
+            ReactDOM.render(y, document.getElementById("reactdiv"));
+            console.log(y); */
+            var heroes = ['charan', 'Balayya','Chiru', 'Nag', 'Pawan', 'Mahesh','Rajini'];
+            var z = <ul>
+                        {
+                            heroes.map(function(hero) {
+                                return <li>{hero}</li>;
+                            })
+                        }
+                    </ul>
+            ReactDOM.render(z, document.getElementById("jsxdiv"));
+            console.log(z);
+
+
+
+
+    </script>
+</body>
+</html>
+
+<!-- ReactJS is a library for building user interfaces -->

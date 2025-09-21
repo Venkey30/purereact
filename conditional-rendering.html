@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="students.js"></script>
+    <style>
+        img{
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="jsdiv"></div>
+    <div id="reactdiv"></div>
+    <div id="jsxdiv"></div>
+    <script type="text/babel">
+        console.log(students);
+        var jtable = <table border='2'>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Image</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Grade</th>
+                                <th>Course</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {
+                                students.map((student) => {
+                                    return (  
+                                        <tr style = {student.gender==='Male'? {backgroundColor: 'green'} : {backgroundColor: 'pink'}}>
+                                                <td>{student.fullname}</td>
+                                                <td>
+                                                    {student.gender==='Male' && <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?cs=srgb&dl=pexels-italo-melo-881954-2379004.jpg&fm=jpg" alt="" />}
+                                                    {student.gender==='Female' && <img src="https://images.pexels.com/photos/762020/pexels-photo-762020.jpeg?cs=srgb&dl=pexels-olly-762020.jpg&fm=jpg" alt="" />}
+                                                </td>
+                                                <td>{student.age}</td>
+                                                <td>{student.gender}</td>
+                                                <td>{student.grade}</td>
+                                                <td>{student.course}</td>
+                                            </tr>
+                                    )
+                                })
+                            }
+                        </tbody>
+                    </table>
+                    ReactDOM.render(jtable, document.getElementById("jsxdiv"));
+    </script>
+</body>
+</html>
+
+<!-- ReactJS is a library for building user interfaces -->
